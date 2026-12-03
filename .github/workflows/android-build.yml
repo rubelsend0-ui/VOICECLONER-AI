@@ -1,56 +1,40 @@
-name: Android Build
+name: VoiceCloner Android APK Build
 
 on:
   push:
     branches: [main]
-  workflow_dispatch: {}
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
-      - name: Set up JDK 17
+      - name: Setup JDK
         uses: actions/setup-java@v4
         with:
-          distribution: 'temurin'
+          distribution: temurin
           java-version: '17'
 
-      - name: Cache Gradle dependencies
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/.gradle/caches
-            ~/.gradle/wrapper
-          key: gradle-${{ runner.os }}-${{ hashFiles('**/gradle-wrapper.properties') }}
-          restore-keys: |
-            gradle-${{ runner.os }}-
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
 
-      - name: Grant execute permission for gradlew
-        run: chmod +x gradlew
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
 
-      - name: Set up Android SDK
-        uses: android-sdk-actions/setup-android-sdk@v2
-        with:
-          api-level: 34
-          construct-dir: /opt/android-sdk
+      - name: Build Debug APK
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --stacktrace
 
-      - name: Assemble Debug APK
-        working-directory: ./app
-        run: ./gradlew assembleDebug
-
-      - name: Upload APK artifact
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: voicecloner-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
-
-      - name: Report build status
-        run: |
-          echo "Build completed successfully"
-          echo "APK location: app/build/outputs/apk/debug/app-debug.apk"
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
