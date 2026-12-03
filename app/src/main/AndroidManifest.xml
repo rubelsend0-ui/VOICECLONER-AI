@@ -1,20 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.voicecloner.ai">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.RECORD_AUDIO"/>
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
-    <uses-permission android:name="android.permission.INTERNET"/>
-    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
 
     <application
         android:name=".NovaApplication"
-        android:allowBackup="true"
-        android:icon="@mipmap/ic_launcher"
+        android:allowBackup="false"
+        android:icon="@drawable/ic_launcher"
+        android:roundIcon="@drawable/ic_launcher"
         android:label="@string/app_name"
-        android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.VoiceCloner.NoActionBar">
 
@@ -27,55 +23,15 @@
             </intent-filter>
         </activity>
 
-        <activity
-            android:name=".presentation.onboarding.OnboardingActivity"
-            android:exported="false"
-            android:parentActivityName=".presentation.splash.SplashScreenActivity"/>
-
-        <activity
-            android:name=".presentation.auth.LoginActivity"
-            android:exported="false"
-            android:parentActivityName=".presentation.splash.SplashScreenActivity"/>
-
-        <activity
-            android:name=".presentation.auth.RegistrationActivity"
-            android:exported="false"
-            android:parentActivityName=".presentation.auth.LoginActivity"/>
-
-        <activity
-            android:name=".presentation.dashboard.DashboardActivity"
-            android:exported="false"
-            android:parentActivityName=".presentation.auth.LoginActivity"/>
-
-        <activity
-            android:name=".presentation.recording.RecordingStudioActivity"
-            android:exported="false"
-            android:parentActivityName=".presentation.dashboard.DashboardActivity"/>
-
-        <activity
-            android:name=".presentation.voicecloning.VoiceCloningActivity"
-            android:exported="false"
-            android:parentActivityName=".presentation.dashboard.DashboardActivity"/>
-
-        <activity
-            android:name=".presentation.voicelibrary.VoiceLibraryActivity"
-            android:exported="false"
-            android:parentActivityName=".presentation.dashboard.DashboardActivity"/>
-
-        <activity
-            android:name=".presentation.profile.UserProfileActivity"
-            android:exported="false"
-            android:parentActivityName=".presentation.dashboard.DashboardActivity"/>
-
-        <activity
-            android:name=".presentation.settings.SettingsActivity"
-            android:exported="false"
-            android:parentActivityName=".presentation.dashboard.DashboardActivity"/>
-
-        <service
-            android:name=".services.RecordingService"
-            android:exported="false"
-            android:foregroundServiceType="audio"/>
+        <activity android:name=".presentation.onboarding.OnboardingActivity" android:exported="false"/>
+        <activity android:name=".presentation.auth.LoginActivity" android:exported="false"/>
+        <activity android:name=".presentation.auth.RegistrationActivity" android:exported="false"/>
+        <activity android:name=".presentation.dashboard.DashboardActivity" android:exported="false"/>
+        <activity android:name=".presentation.recording.RecordingStudioActivity" android:exported="false"/>
+        <activity android:name=".presentation.voicecloning.VoiceCloningActivity" android:exported="false"/>
+        <activity android:name=".presentation.voicelibrary.VoiceLibraryActivity" android:exported="false"/>
+        <activity android:name=".presentation.profile.UserProfileActivity" android:exported="false"/>
+        <activity android:name=".presentation.settings.SettingsActivity" android:exported="false"/>
 
         <provider
             android:name="androidx.core.content.FileProvider"
@@ -83,10 +39,9 @@
             android:exported="false"
             android:grantUriPermissions="true">
             <meta-data
-                android:name="androidx.core.content.FileProvider_paths"
+                android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths"/>
         </provider>
 
     </application>
-
 </manifest>
