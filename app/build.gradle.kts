@@ -63,7 +63,6 @@ dependencies {
 
     implementation("androidx.room:room-ktx:2.6.1")
 
-    implementation("com.github.ybq:SmoothProgressBar:1.1.0")
 
     implementation("androidx.multidex:multidex:2.0.1")
     implementation("com.google.android.gms:play-services-auth:20.3.0")
